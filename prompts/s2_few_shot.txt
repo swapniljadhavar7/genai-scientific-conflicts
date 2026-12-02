@@ -1,0 +1,38 @@
+Your task is to identify the main scientific conflict between two papers, Paper A and Paper B, and classify it.
+
+Conflict types (use exactly one label):
+- "contradictory_results": the studies report opposing findings for the same question.
+- "methodological_disagreement": differences in methods, data, or experimental setups lead to different conclusions.
+- "replication_failure": a later study cannot reproduce a result reported by an earlier study.
+- "definition_scope_mismatch": the apparent conflict comes from different definitions, populations, or conditions.
+- "effect_size_disagreement": both studies find an effect in the same direction but estimate very different magnitudes.
+- "outdated_information": a claim from an earlier paper is challenged by more recent evidence.
+
+Output format: a JSON object with exactly the keys "conflicting_claim" (one sentence), "conflict_type" (one label from the list) and "explanation" (two to four sentences).
+
+### Worked example 1
+Paper A (2015): "In a randomized trial of 120 adults with hypertension, drug D lowered systolic blood pressure by 14 mmHg compared with placebo after 12 weeks."
+Paper B (2019): "In a multi-centre randomized trial of 4,800 adults with hypertension, drug D lowered systolic blood pressure by 3 mmHg compared with placebo after 12 weeks (95% CI 2-4)."
+Answer:
+{"conflicting_claim": "Drug D produces a large (about 14 mmHg) reduction in systolic blood pressure in hypertensive adults.", "conflict_type": "effect_size_disagreement", "explanation": "Both trials find that drug D lowers blood pressure, so they agree on the direction of the effect. However, the small early trial estimates a reduction almost five times larger than the large multi-centre trial. The small sample of Paper A makes its estimate imprecise and likely inflated, so the papers disagree on the magnitude, not on the existence, of the effect."}
+
+### Worked example 2
+Paper A (2016): "Across three experiments (N = 310), participants who wrote about a stressful event before an exam scored higher than controls who wrote about a neutral topic."
+Paper B (2018): "Using the same exam paradigm (N = 290), participants who wrote about a stressful event scored lower than controls; expressive writing increased reported anxiety."
+Answer:
+{"conflicting_claim": "Writing about a stressful event before an exam improves exam performance.", "conflict_type": "contradictory_results", "explanation": "Both studies test the effect of pre-exam expressive writing on exam scores with a comparable paradigm and sample size. Paper A finds improved scores, whereas Paper B finds lower scores and higher anxiety. The findings point in opposite directions for the same question."}
+
+### Now the real task
+=== PAPER A ===
+Title: <<A_TITLE>>
+Year: <<A_YEAR>>
+Text:
+<<A_TEXT>>
+
+=== PAPER B ===
+Title: <<B_TITLE>>
+Year: <<B_YEAR>>
+Text:
+<<B_TEXT>>
+
+Answer:

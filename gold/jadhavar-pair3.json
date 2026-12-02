@@ -1,0 +1,28 @@
+{
+  "pair_id": "jadhavar-pair3",
+  "domain": "computer science (deep learning / network pruning)",
+  "paper_a": {
+    "title": "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks",
+    "authors": "Jonathan Frankle, Michael Carbin",
+    "year": 2019,
+    "venue": "ICLR 2019",
+    "doi_or_url": "https://arxiv.org/abs/1803.03635",
+    "pdf": "https://arxiv.org/pdf/1803.03635"
+  },
+  "paper_b": {
+    "title": "Rethinking the Value of Network Pruning",
+    "authors": "Zhuang Liu, Mingjie Sun, Tinghui Zhou, Gao Huang, Trevor Darrell",
+    "year": 2019,
+    "venue": "ICLR 2019",
+    "doi_or_url": "https://arxiv.org/abs/1810.05270",
+    "pdf": "https://arxiv.org/pdf/1810.05270"
+  },
+  "conflicting_claim": "Sparse subnetworks found by pruning ('winning tickets') train well because of their original initialization: re-using the original initial weights lets them match the dense network, while random re-initialization does not.",
+  "conflict_type": "definition_scope_mismatch",
+  "acceptable_alternative_types": [
+    "methodological_disagreement"
+  ],
+  "evidence_a": "Sections 2-3 (Figures 4-5): for LeNet-300-100 on MNIST and Conv-2/4/6 on CIFAR-10, iteratively pruned winning tickets at 10-20% of the weights learn faster and match or beat the dense network, while randomly reinitialized subnetworks degrade. Section 4 (Figures 7-8): for VGG-19 and ResNet-18 at learning rate 0.1, 'iterative pruning does not find winning tickets' unless learning-rate warmup is used; at 0.01 it does. Section 6: only MNIST/CIFAR-10 were studied, not ImageNet.",
+  "evidence_b": "Section 6 'Experiments on the Lottery Ticket Hypothesis' (Figure 7, Tables 8-9): for unstructured pruning on CIFAR-10, the original initialization only helps over random initialization with the small initial learning rate 0.01, not with the standard 0.1; for structured pruning (Li et al., 2017) it is on par with random initialization at both learning rates. The section lists the differing settings: structured vs unstructured pruning, large modern networks vs small (<6 layer) networks, momentum SGD with lr 0.1 vs mostly Adam with low learning rates, and ImageNet vs only MNIST/CIFAR.",
+  "explanation": "The papers seem to contradict each other on whether the inherited initialization of a pruned network matters, but they test the claim under different conditions. Paper A's evidence comes mostly from small networks on MNIST/CIFAR-10 with low learning rates and unstructured pruning, whereas Paper B uses large modern networks, structured pruning and the standard SGD learning rate of 0.1 (also on ImageNet), where the 'winning ticket' advantage disappears. Paper A itself reports that for VGG-19/ResNet-18 at learning rate 0.1 without warmup no winning tickets are found, so once the learning rate and scale are matched the results largely agree; the real disagreement is about how general the 'importance of initialization' claim is."
+}

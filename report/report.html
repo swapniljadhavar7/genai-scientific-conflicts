@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Assignment 1 Report</title>
+<style>
+@page { size: A4; margin: 13mm 14mm 12mm 14mm; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 8.6pt; line-height: 1.32; color: #111; margin: 0; }
+h1 { font-size: 13pt; margin: 0 0 1px 0; }
+.meta { color: #444; font-size: 8.2pt; margin-bottom: 5px; }
+h2 { font-size: 9.6pt; margin: 7px 0 2px 0; color: #0b4f6c; border-bottom: 1px solid #cfdde4; padding-bottom: 1px; }
+p { margin: 2px 0 3px 0; text-align: justify; }
+ul { margin: 1px 0 3px 15px; padding: 0; } li { margin: 0 0 1.5px 0; }
+table { border-collapse: collapse; width: 100%; margin: 3px 0 4px 0; font-size: 7.9pt; }
+th, td { border: 1px solid #c7c7c7; padding: 1.5px 4px; vertical-align: top; text-align: left; }
+th { background: #eef3f6; }
+td.c { text-align: center; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 7.6pt; background: #f3f3f3; padding: 0 2px; }
+.ok { color: #1a7f37; font-weight: bold; } .no { color: #c62828; font-weight: bold; } .pa { color: #b26a00; font-weight: bold; }
+.small { font-size: 7.6pt; color: #333; }
+</style></head><body>
+
+<h1>Assignment 1: Detecting Scientific Conflicts with Prompting</h1>
+<div class="meta">Engineering with Generative AI, WS 2026/27 · Swapnil Jadhavar · Student ID: <b>[ID]</b> · Code: github.com/swapniljadhavar7/genai-scientific-conflicts</div>
+
+<h2>1. Paper pairs and why they are real conflicts</h2>
+<p>I looked for papers that <i>explicitly</i> re-evaluate or respond to an earlier result, so that the conflict and its cause can both be checked: (i) the reproducibility debate in recommender systems, where Rendle et al. re-run the NCF experiments; (ii) the "Hubble tension" literature, where two HST teams measure the same constant with different distance indicators; (iii) ICLR 2019 pruning papers, where Liu et al. include a section that re-tests the Lottery Ticket Hypothesis. I chose three different conflict types in two disciplines. All six PDFs are open on arXiv. Gold labels with section/table evidence are in <code>gold/*.json</code>.</p>
+<table>
+<tr><th style="width:15%">Pair (gold type)</th><th style="width:34%">Paper A vs. Paper B</th><th>Why it is a substantive disagreement</th></tr>
+<tr><td><b>P1</b> recommender sys.<br><i>replication_failure</i></td><td>He et al., <i>Neural Collaborative Filtering</i> (WWW 2017) vs. Rendle et al., <i>NCF vs. Matrix Factorization Revisited</i> (RecSys 2020)</td><td>A: an MLP-learned similarity beats the dot product (Sec. 4.2, Fig. 4). B re-runs the <i>same</i> MovieLens/Pinterest protocol: tuned MF scores HR@10 0.7294 vs. NeuMF 0.7093 (Table 1) and beats MLP at every embedding size (Fig. 2). A's results were selected on the test set (Sec. 3.4).</td></tr>
+<tr><td><b>P2</b> cosmology<br><i>methodological_ disagreement</i></td><td>Riess et al., <i>LMC Cepheid Standards ... H0</i> (ApJ 2019) vs. Freedman et al., <i>CCHP VIII: H0 from the TRGB</i> (ApJ 2019)</td><td>Same quantity, same LMC anchor. A Cepheid ladder gives H0 = 74.03 ± 1.42 (Table 5), 4.4σ from Planck, which A reads as "physics beyond ΛCDM". A TRGB ladder gives 69.8 ± 0.8 ± 1.7 (Sec. VII), 1.2σ from Planck. B concludes that systematics must be reduced "before additional physics ... is unequivocally called for" (Sec. IX).</td></tr>
+<tr><td><b>P3</b> deep learning<br><i>definition_scope_ mismatch</i></td><td>Frankle &amp; Carbin, <i>The Lottery Ticket Hypothesis</i> (ICLR 2019) vs. Liu et al., <i>Rethinking the Value of Network Pruning</i> (ICLR 2019)</td><td>A: winning tickets need their original initialization (small nets, MNIST/CIFAR). B (Sec. 6): at the standard learning rate of 0.1, with structured pruning and large nets, original init = random init. A itself finds <i>no</i> tickets for VGG/ResNet at learning rate 0.1 without warmup (Sec. 4), so the results agree once conditions match.</td></tr>
+</table>
+
+<h2>2. Setup and prompting strategies</h2>
+<p><b>Input:</b> title, year and the verbatim arXiv abstract of each paper, clearly labelled Paper A and Paper B. This input is identical for all strategies. <b>Models:</b> Claude Haiku 5.5 (main) and Claude Sonnet 5.5 (comparison), called via the Claude Code CLI (<code>claude -p</code>) with tools and settings disabled and my own system prompt. <b>Output:</b> JSON with <code>conflicting_claim</code>, <code>conflict_type</code> and <code>explanation</code>. <code>run.py</code> saves each prompt, raw answer and parsed JSON. <code>evaluate.py</code> scores the type automatically; claim match and explanation quality are scored manually (<code>evaluation/manual_scores.csv</code>). The full prompt texts are in <code>prompts/</code>.</p>
+<ul>
+<li><b>S1 Zero-shot:</b> "Below is text from two scientific papers... Identify the main scientific conflict between them. Return ONLY a JSON object with exactly these keys: conflicting_claim (one sentence), conflict_type (one of the six labels), explanation (two to four sentences)", followed by the two papers.</li>
+<li><b>S2 Few-shot + definitions:</b> the six labels with their one-line definitions from the assignment, plus two worked examples with answers. To avoid leaking the gold labels, the examples are synthetic and use labels that none of my pairs has: a drug trial (14 vs. 3 mmHg, <i>effect_size_disagreement</i>) and an expressive-writing study (<i>contradictory_results</i>).</li>
+<li><b>S3 Structured evidence:</b> step 1, for each paper extract question, claim, evidence and conditions; step 2, answer five comparison questions (same question? opposite direction or magnitude? does B re-test A? different methods? compatible under own conditions?); step 3, apply an <i>ordered</i> decision guide (1 replication → 2 scope → 3 method → 4 effect size → 5 outdated → 6 contradictory). The JSON output includes an <code>analysis</code> object plus the three final keys.</li>
+</ul>
+
+<h2>3. Results (Claude Haiku 5.5; ✓ = gold type, ~ = acceptable alternative, ✗ = wrong)</h2>
+<table>
+<tr><th>Pair</th><th>Strategy</th><th>Predicted type</th><th>Type</th><th>Claim found</th><th>Expl. (1-5)</th><th>Remark</th></tr>
+<tr><td rowspan="3">P1</td><td>S1 zero-shot</td><td>contradictory_results</td><td class="c no">✗</td><td class="c">yes</td><td class="c">4</td><td>ignores that B re-runs A's experiment</td></tr>
+<tr><td>S2 few-shot</td><td>replication_failure</td><td class="c ok">✓</td><td class="c">yes</td><td class="c">4</td><td>"fails to reproduce under fair tuning"</td></tr>
+<tr><td>S3 structured</td><td>replication_failure</td><td class="c ok">✓</td><td class="c">yes</td><td class="c">4</td><td>JSON keys nested in <code>analysis</code> (recovered)</td></tr>
+<tr><td rowspan="3">P2</td><td>S1 zero-shot</td><td>contradictory_results</td><td class="c pa">~</td><td class="c">yes</td><td class="c">4</td><td>good reasoning, coarse label</td></tr>
+<tr><td>S2 few-shot</td><td>methodological_disagreement</td><td class="c ok">✓</td><td class="c">yes</td><td class="c">5</td><td>Cepheid vs. TRGB, ~4 km/s/Mpc gap</td></tr>
+<tr><td>S3 structured</td><td>methodological_disagreement</td><td class="c ok">✓</td><td class="c">yes</td><td class="c">4</td><td>explicitly rules out replication</td></tr>
+<tr><td rowspan="3">P3</td><td>S1 zero-shot</td><td>contradictory_results</td><td class="c no">✗</td><td class="c">yes</td><td class="c">3</td><td>mentions learning rate, misses scope</td></tr>
+<tr><td>S2 few-shot</td><td>contradictory_results</td><td class="c no">✗</td><td class="c">partial</td><td class="c">3</td><td>mixes up fine-tuning and rewinding</td></tr>
+<tr><td>S3 structured</td><td>replication_failure</td><td class="c no">✗</td><td class="c">yes</td><td class="c">2</td><td>decision rule 1 fired (see §4)</td></tr>
+<tr><th colspan="2">Haiku totals S1 / S2 / S3</th><td colspan="5">type 0.5 / 2 / 2 of 3 (~ = 0.5) · claim 3 / 2.5 / 3 · mean explanation 3.7 / 4.0 / 3.3</td></tr>
+<tr><th colspan="2">Sonnet 5.5 totals S1 / S2 / S3</th><td colspan="5">type 1.5 / 2 / <b>3</b> of 3 · claim 3 / 3 / 3 · mean explanation 4.7 / 4.0 / 4.7 (only Sonnet + S3 labels P3 <i>definition_scope_mismatch</i>)</td></tr>
+</table>
+<p><b>Observations.</b> Zero-shot prompting falls back to the generic <i>contradictory_results</i> label (5 of 6 zero-shot answers across both models). Adding definitions (S2) fixes P1 and P2 for both models. The structured prompt (S3) helps only when the model is strong enough to answer "compatible under own conditions?" correctly. The <i>conflicting claim</i> itself was found almost every time (17.5 of 18), so <b>classification, not claim extraction, is the hard part</b>. S3 also produced 2 of 18 malformed outputs (final keys nested inside <code>analysis</code>, once with a missing brace). The parser now recovers these but marks them <code>format_ok=false</code>.</p>
+
+<h2>4. Failure case: P3 (Lottery Ticket vs. Rethinking Pruning), Haiku + S3 → "replication_failure"</h2>
+<p>The model wrote that Paper B "explicitly re-runs the winning-ticket comparison from Paper A ... and does not reproduce the claimed advantage", and that the claims are "directly contradicted in the same setting once the learning rate is tuned". This is wrong in two ways. <b>(1) Missing evidence:</b> B's abstract only says "with optimal learning rate". It does not say that A trained small (&lt;6-layer) networks with Adam and low learning rates while B used SGD at 0.1 and structured pruning on large networks, or that A itself (Sec. 4) finds no tickets at 0.1 without warmup. Without those conditions the model cannot see that both results hold, each in its own regime. <b>(2) Prompt design:</b> my ordered decision guide puts "B re-tests A → replication_failure" <i>before</i> the scope rule. Because B does contain a re-test, rule 1 fires first. The model even noted that the claims are "only partly" incompatible, but the rule order overrode this. Sonnet with the same prompt answered "both claims can hold within their own conditions" and chose the gold label, so the weaker model follows the first matching rule more literally. Fix: ask the "compatible under own conditions?" question first, or let the model output a ranked pair of labels. A second, smaller error: in P1, zero-shot Haiku chose <i>contradictory_results</i> although B's abstract says "we revisit the experiments of the NCF paper". Without label definitions, the model picks the most generic category.</p>
+
+<h2>5. Can a conflict be identified from abstracts alone?</h2>
+<p><b>Partly.</b> Abstracts reliably reveal <i>that</i> two papers disagree and <i>on what</i>: the claim was correct in 17.5 of 18 answers. They are enough when the abstract itself states the relationship: P1 ("we revisit the experiments of the NCF paper") and P2 (both H0 values and their σ-distances to Planck are in the abstracts). They are not enough when the type depends on <b>experimental conditions</b>, as in P3. The missing evidence was: (a) hyperparameters and setup (learning rate, optimizer, warmup, structured vs. unstructured pruning, network depth; LTH Sec. 4, Rethinking Sec. 6); (b) concrete result tables showing <i>how big</i> the gap is and under which protocol (Rendle Table 1 and Fig. 2; NCF used test-set iteration selection; Freedman Table 3, TRGB-Cepheid offset); (c) the authors' own explanation of the discrepancy, which usually appears in a discussion section and not in the abstract. The label taxonomy is also not mutually exclusive: P2 is both "contradictory" and "methodological". Assignment 2 (RAG) should therefore retrieve methods/setup paragraphs and results tables from both full PDFs, and only then classify.</p>
+
+<p class="small"><b>Use of AI tools.</b> I used Claude Code (Anthropic) as an AI assistant to shortlist candidate paper pairs, locate section/table references in the papers, write the Python code (<code>run.py</code>, <code>evaluate.py</code>, <code>conflict_detection/</code>) and draft this report and the gold-label texts. Claude Haiku 5.5 and Sonnet 5.5 are also the models under evaluation. I checked the gold labels and manual scores against the papers.</p>
+</body></html>

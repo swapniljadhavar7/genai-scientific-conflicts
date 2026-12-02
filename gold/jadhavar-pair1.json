@@ -1,0 +1,28 @@
+{
+  "pair_id": "jadhavar-pair1",
+  "domain": "computer science (recommender systems)",
+  "paper_a": {
+    "title": "Neural Collaborative Filtering",
+    "authors": "Xiangnan He, Lizi Liao, Hanwang Zhang, Liqiang Nie, Xia Hu, Tat-Seng Chua",
+    "year": 2017,
+    "venue": "WWW 2017",
+    "doi_or_url": "https://arxiv.org/abs/1708.05031",
+    "pdf": "https://arxiv.org/pdf/1708.05031"
+  },
+  "paper_b": {
+    "title": "Neural Collaborative Filtering vs. Matrix Factorization Revisited",
+    "authors": "Steffen Rendle, Walid Krichene, Li Zhang, John Anderson",
+    "year": 2020,
+    "venue": "RecSys 2020",
+    "doi_or_url": "https://arxiv.org/abs/2005.09683",
+    "pdf": "https://arxiv.org/pdf/2005.09683"
+  },
+  "conflicting_claim": "Replacing the dot product of matrix factorization with an MLP-learned user-item similarity (NCF / NeuMF) significantly improves top-10 item recommendation on MovieLens-1M and Pinterest.",
+  "conflict_type": "replication_failure",
+  "acceptable_alternative_types": [
+    "methodological_disagreement"
+  ],
+  "evidence_a": "Section 4.2 (RQ1), Figure 4: NeuMF beats all baselines (ItemPop, ItemKNN, BPR, eALS) on HR@10 and NDCG@10 on MovieLens and Pinterest (leave-one-out, test item ranked among 100 sampled negatives); Table 2: NeuMF with pre-training is best; Section 4.4 (RQ3), Tables 3-4: stacking more MLP layers improves HR@10/NDCG@10.",
+  "evidence_b": "Section 3 'Revisiting NCF Experiments' (same datasets, protocol and metrics), Figure 2: a tuned dot-product MF outperforms MLP on all datasets, metrics and embedding sizes d in {16..192}, and beats NeuMF everywhere except one point; Section 3.4, Table 1 (d=192): MF 0.7294/0.4523 vs NeuMF 0.7093/0.4349 HR@10/NDCG@10 on MovieLens and 0.8895/0.5794 vs 0.8777/0.5576 on Pinterest; Section 3.4 notes NCF numbers were picked at the best iteration on the test set; Section 4: an MLP needs large capacity and much data to approximate a dot product.",
+  "explanation": "Paper B re-runs Paper A's own experiment (same data, leave-one-out protocol and HR@10/NDCG@10) but with a properly tuned dot-product matrix factorization baseline, and the claimed advantage of MLP-learned similarity disappears: plain MF beats both MLP and NeuMF. Paper B attributes NCF's gains to an under-tuned baseline and optimistic, test-set-selected reporting, and shows that an MLP struggles to even learn a dot product. NCF's central empirical claim therefore does not replicate."
+}

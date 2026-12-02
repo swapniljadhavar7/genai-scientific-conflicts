@@ -1,0 +1,28 @@
+{
+  "pair_id": "jadhavar-pair2",
+  "domain": "astrophysics / cosmology",
+  "paper_a": {
+    "title": "Large Magellanic Cloud Cepheid Standards Provide a 1% Foundation for the Determination of the Hubble Constant and Stronger Evidence for Physics Beyond LambdaCDM",
+    "authors": "Adam G. Riess, Stefano Casertano, Wenlong Yuan, Lucas M. Macri, Dan Scolnic",
+    "year": 2019,
+    "venue": "The Astrophysical Journal 876, 85",
+    "doi_or_url": "https://doi.org/10.3847/1538-4357/ab1422",
+    "pdf": "https://arxiv.org/pdf/1903.07603"
+  },
+  "paper_b": {
+    "title": "The Carnegie-Chicago Hubble Program. VIII. An Independent Determination of the Hubble Constant Based on the Tip of the Red Giant Branch",
+    "authors": "Wendy L. Freedman, Barry F. Madore, Dylan Hatt, Taylor J. Hoyt, In-Sung Jang, Rachael L. Beaton, Christopher R. Burns, Myung Gyoon Lee, Andrew J. Monson, Jillian R. Neeley, Mark M. Phillips, Jeffrey A. Rich, Mark Seibert",
+    "year": 2019,
+    "venue": "The Astrophysical Journal 882, 34",
+    "doi_or_url": "https://doi.org/10.3847/1538-4357/ab2f73",
+    "pdf": "https://arxiv.org/pdf/1907.05922"
+  },
+  "conflicting_claim": "The locally measured Hubble constant is about 74 km/s/Mpc, and its 4.4-sigma discrepancy with the Planck CMB + LambdaCDM value is strong evidence for physics beyond LambdaCDM.",
+  "conflict_type": "methodological_disagreement",
+  "acceptable_alternative_types": [
+    "contradictory_results"
+  ],
+  "evidence_a": "Section IV, Table 5: Cepheid-calibrated SN Ia distance ladder gives H0 = 74.22 +/- 1.82 (LMC DEB anchor only) and 74.03 +/- 1.42 km/s/Mpc (LMC + NGC 4258 masers + Milky Way parallaxes); removing any anchor changes H0 by < 0.7%. Section V.3: local vs Planck difference 6.6 +/- 1.5 km/s/Mpc (4.4 sigma), 'not attributable to an error in any one source or measurement', raising the odds of physics beyond LambdaCDM.",
+  "evidence_b": "Section VII.1 / VII.4 (Table 5): TRGB calibration of the Carnegie Supernova Project I SN Ia sample gives H0 = 69.8 +/- 0.8 (stat) +/- 1.7 (sys) km/s/Mpc, 1.2 sigma from Planck 2018 and 1.7 sigma from SH0ES. Section IV and Table 3: TRGB and Cepheid distances to the same SN Ia hosts are offset (weighted mean TRGB - Cepheid = +0.059 mag). Sections VII.6 and IX: the value 'favors neither method' and 'there is more work to be done to reduce systematic errors in the local distance scale before additional physics beyond the standard model is unequivocally called for.'",
+  "explanation": "Both papers measure H0 with a Type Ia supernova distance ladder anchored to the same LMC eclipsing-binary distance, but calibrate the supernovae with different primary distance indicators: Cepheid variables (Paper A) versus the Tip of the Red Giant Branch in galaxy halos (Paper B), and use different supernova samples. The TRGB ladder gives a value about 6% lower that is statistically compatible with Planck, so Paper B argues that systematics of the Cepheid ladder (crowding, reddening, metallicity) must be reduced before new physics is claimed, whereas Paper A argues its result is robust and points beyond LambdaCDM. The disagreement is therefore driven by the measurement method, not by a different research question."
+}

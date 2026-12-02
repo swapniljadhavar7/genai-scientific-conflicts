@@ -1,0 +1,40 @@
+Your task is to identify the main scientific conflict between two papers, Paper A and Paper B. Work through the comparison step by step before you decide, and put your working into the JSON.
+
+Step 1 - For EACH paper, extract: the research question, the main claim, the evidence offered (numbers, experiments), and the conditions under which the evidence was obtained (data, population, model size, hyperparameters, instruments, definitions).
+Step 2 - Compare the papers:
+  (a) Do they address the same question?
+  (b) Do they claim opposite things, or the same direction with a different magnitude?
+  (c) Does Paper B explicitly re-run or re-test Paper A's experiment or setting?
+  (d) Do they use different methods / data / instruments to answer the same question?
+  (e) Would both claims be true at once if we restricted each to its own conditions?
+Step 3 - Choose the conflict type using this decision guide (take the FIRST rule that applies):
+  1. Paper B explicitly re-runs Paper A's experiment or setting and fails to reproduce its result -> "replication_failure"
+  2. Both claims can hold at the same time once the different conditions, definitions or populations are taken into account -> "definition_scope_mismatch"
+  3. The papers answer the same question with different methods, data or instruments and reach different conclusions -> "methodological_disagreement"
+  4. Both find an effect in the same direction but with very different magnitudes -> "effect_size_disagreement"
+  5. An earlier claim is superseded by clearly newer and better evidence -> "outdated_information"
+  6. Otherwise, opposing findings for the same question -> "contradictory_results"
+
+Return ONLY a JSON object with exactly these keys:
+{
+  "analysis": {
+    "paper_a": {"question": "...", "claim": "...", "evidence": "...", "conditions": "..."},
+    "paper_b": {"question": "...", "claim": "...", "evidence": "...", "conditions": "..."},
+    "comparison": {"same_question": "...", "direction": "...", "b_retests_a": "...", "different_methods": "...", "compatible_under_own_conditions": "..."}
+  },
+  "conflicting_claim": "one sentence",
+  "conflict_type": "one label from the decision guide",
+  "explanation": "two to four sentences"
+}
+
+=== PAPER A ===
+Title: <<A_TITLE>>
+Year: <<A_YEAR>>
+Text:
+<<A_TEXT>>
+
+=== PAPER B ===
+Title: <<B_TITLE>>
+Year: <<B_YEAR>>
+Text:
+<<B_TEXT>>

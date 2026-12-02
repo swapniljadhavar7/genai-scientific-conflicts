@@ -1,0 +1,10 @@
+pair_id,strategy,gold_type,predicted_type,type_score,format_ok,format_issues,claim_match,explanation_score,notes
+jadhavar-pair1,s1_zero_shot,replication_failure,replication_failure,correct,True,,yes,5,Matches gold: same experiments re-run with tuned dot product; MLP struggles to learn a dot product.
+jadhavar-pair1,s2_few_shot,replication_failure,replication_failure,correct,True,,yes,5,Matches gold.
+jadhavar-pair1,s3_structured_evidence,replication_failure,replication_failure,correct,True,,yes,4,Correct; part of the explanation just restates the decision rule.
+jadhavar-pair2,s1_zero_shot,methodological_disagreement,contradictory_results,partial,True,,yes,5,Very good content (reddening/crowding/metallicity; host samples) but label contradictory_results (acceptable alternative only).
+jadhavar-pair2,s2_few_shot,methodological_disagreement,methodological_disagreement,correct,True,,yes,4,Correct; calls Cepheids/TRGB a 'secondary' distance indicator (they are the calibrating first rungs).
+jadhavar-pair2,s3_structured_evidence,methodological_disagreement,methodological_disagreement,correct,True,,yes,5,Matches gold incl. different SN samples (SH0ES vs CSP).
+jadhavar-pair3,s1_zero_shot,definition_scope_mismatch,contradictory_results,wrong,True,,yes,4,Lists the right setup differences (unstructured/small/low LR vs structured/large/tuned LR) but still calls it a direct contradiction.
+jadhavar-pair3,s2_few_shot,definition_scope_mismatch,contradictory_results,wrong,True,,yes,3,Mentions LR and structured vs unstructured only as 'may partly explain'; type wrong.
+jadhavar-pair3,s3_structured_evidence,definition_scope_mismatch,definition_scope_mismatch,correct,False,final keys nested inside 'analysis'; unbalanced braces repaired,yes,5,"Matches gold: 'both claims can hold within their own conditions'; notes B's LT experiment is not a faithful reproduction. JSON format error (keys nested, closing brace missing) recovered by parser."

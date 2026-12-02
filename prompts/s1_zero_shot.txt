@@ -1,0 +1,18 @@
+Below is text from two scientific papers, Paper A and Paper B, that address a related research question. Identify the main scientific conflict between them.
+
+Return ONLY a JSON object with exactly these keys:
+- "conflicting_claim": the main claim on which the papers disagree (one sentence)
+- "conflict_type": one of "contradictory_results", "methodological_disagreement", "replication_failure", "definition_scope_mismatch", "effect_size_disagreement", "outdated_information"
+- "explanation": two to four sentences explaining the disagreement
+
+=== PAPER A ===
+Title: <<A_TITLE>>
+Year: <<A_YEAR>>
+Text:
+<<A_TEXT>>
+
+=== PAPER B ===
+Title: <<B_TITLE>>
+Year: <<B_YEAR>>
+Text:
+<<B_TEXT>>

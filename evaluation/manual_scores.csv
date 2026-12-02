@@ -1,0 +1,19 @@
+model,pair_id,strategy,claim_match,explanation_score,notes
+claude-haiku-5-5,jadhavar-pair1,s1_zero_shot,yes,4,Correct claim and mentions baseline tuning; but labels it contradictory_results although B explicitly re-runs A's experiments.
+claude-haiku-5-5,jadhavar-pair1,s2_few_shot,yes,4,Correct type and reasoning (fair tuning); no datasets/metrics named.
+claude-haiku-5-5,jadhavar-pair1,s3_structured_evidence,yes,4,Correct type; final keys were nested inside 'analysis' (JSON format error) and had to be recovered.
+claude-haiku-5-5,jadhavar-pair2,s1_zero_shot,yes,4,Good explanation (shared LMC anchor; Cepheid vs TRGB systematics) but label contradictory_results (acceptable alternative only).
+claude-haiku-5-5,jadhavar-pair2,s2_few_shot,yes,5,Names both distance indicators and the ~4 km/s/Mpc gap; ties the gap to the significance of the tension.
+claude-haiku-5-5,jadhavar-pair2,s3_structured_evidence,yes,4,Correct; explicitly rules out replication_failure. Less detail on why TRGB differs.
+claude-haiku-5-5,jadhavar-pair3,s1_zero_shot,yes,3,Mentions learning-rate control but treats it as a direct contradiction; misses small-vs-large network and unstructured-vs-structured scope.
+claude-haiku-5-5,jadhavar-pair3,s2_few_shot,partial,3,"Claim conflates fine-tuning inherited weights (B's structured-pruning result) with rewinding to the original initialization (A's lottery ticket); type wrong."
+claude-haiku-5-5,jadhavar-pair3,s3_structured_evidence,yes,2,"Rule 1 of the decision guide fired: says B 'explicitly re-runs' A and fails to reproduce it, and that the claims are 'directly contradicted in the same setting' - the opposite of the gold label (compatible once learning rate/scale are matched)."
+claude-sonnet-5-5,jadhavar-pair1,s1_zero_shot,yes,5,Matches gold: same experiments re-run with tuned dot product; MLP struggles to learn a dot product.
+claude-sonnet-5-5,jadhavar-pair1,s2_few_shot,yes,5,Matches gold.
+claude-sonnet-5-5,jadhavar-pair1,s3_structured_evidence,yes,4,Correct; part of the explanation just restates the decision rule.
+claude-sonnet-5-5,jadhavar-pair2,s1_zero_shot,yes,5,Very good content (reddening/crowding/metallicity; host samples) but label contradictory_results (acceptable alternative only).
+claude-sonnet-5-5,jadhavar-pair2,s2_few_shot,yes,4,Correct; calls Cepheids/TRGB a 'secondary' distance indicator (they are the calibrating first rungs).
+claude-sonnet-5-5,jadhavar-pair2,s3_structured_evidence,yes,5,Matches gold incl. different SN samples (SH0ES vs CSP).
+claude-sonnet-5-5,jadhavar-pair3,s1_zero_shot,yes,4,Lists the right setup differences (unstructured/small/low LR vs structured/large/tuned LR) but still calls it a direct contradiction.
+claude-sonnet-5-5,jadhavar-pair3,s2_few_shot,yes,3,Mentions LR and structured vs unstructured only as 'may partly explain'; type wrong.
+claude-sonnet-5-5,jadhavar-pair3,s3_structured_evidence,yes,5,"Matches gold: 'both claims can hold within their own conditions'; notes B's LT experiment is not a faithful reproduction. JSON format error (keys nested, closing brace missing) recovered by parser."
