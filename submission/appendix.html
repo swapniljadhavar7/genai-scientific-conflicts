@@ -1,0 +1,238 @@
+<!doctype html><html><head><meta charset='utf-8'><style>@page{size:A4;margin:14mm 15mm}body{font-family:"DejaVu Sans",Arial,sans-serif;font-size:8.8pt;line-height:1.35;color:#111;margin:0}
+h1{font-size:14pt;color:#0b4f6c;margin:0 0 6px}h2{font-size:10.5pt;color:#0b4f6c;border-bottom:1px solid #cfdde4;margin:12px 0 4px}h3{font-size:9.4pt;margin:8px 0 3px}
+p{margin:3px 0}table{border-collapse:collapse;width:100%;margin:4px 0;font-size:8pt}th,td{border:1px solid #c7c7c7;padding:2px 4px;text-align:left;vertical-align:top}th{background:#eef3f6}
+pre{font-family:"DejaVu Sans Mono",monospace;font-size:7.2pt;background:#f6f6f6;border:1px solid #e0e0e0;padding:5px;white-space:pre-wrap;word-break:break-word;margin:3px 0}
+.pb{page-break-before:always}.cover{text-align:center;padding-top:60mm}.cover h1{font-size:20pt;color:#111}.cover .sub{font-size:12pt;color:#0b4f6c;margin:6px 0 28px}
+.cover table{width:70%;margin:0 auto;font-size:10pt}.cover td{padding:5px 8px}.toc{width:70%;margin:22px auto 0;text-align:left;font-size:10pt}code{font-family:"DejaVu Sans Mono",monospace;font-size:8pt}</style></head><body>
+<h1>Appendix A: Paper pairs and bibliographic details</h1>
+<p>All six papers are openly available as PDFs on arXiv.</p>
+<h3>jadhavar-pair1 · computer science (recommender systems) · gold type: <i>replication_failure</i></h3><table>
+<tr><th style='width:9%'>Paper A</th><td>Xiangnan He, Lizi Liao, Hanwang Zhang, Liqiang Nie, Xia Hu, Tat-Seng Chua (2017). <b>Neural Collaborative Filtering</b>. WWW 2017.<br>Link: https://arxiv.org/abs/1708.05031 · PDF: https://arxiv.org/pdf/1708.05031</td></tr>
+<tr><th style='width:9%'>Paper B</th><td>Steffen Rendle, Walid Krichene, Li Zhang, John Anderson (2020). <b>Neural Collaborative Filtering vs. Matrix Factorization Revisited</b>. RecSys 2020.<br>Link: https://arxiv.org/abs/2005.09683 · PDF: https://arxiv.org/pdf/2005.09683</td></tr>
+<tr><th>Conflict</th><td>Replacing the dot product of matrix factorization with an MLP-learned user-item similarity (NCF / NeuMF) significantly improves top-10 item recommendation on MovieLens-1M and Pinterest.</td></tr></table>
+<h3>jadhavar-pair2 · astrophysics / cosmology · gold type: <i>methodological_disagreement</i></h3><table>
+<tr><th style='width:9%'>Paper A</th><td>Adam G. Riess, Stefano Casertano, Wenlong Yuan, Lucas M. Macri, Dan Scolnic (2019). <b>Large Magellanic Cloud Cepheid Standards Provide a 1% Foundation for the Determination of the Hubble Constant and Stronger Evidence for Physics Beyond LambdaCDM</b>. The Astrophysical Journal 876, 85.<br>Link: https://doi.org/10.3847/1538-4357/ab1422 · PDF: https://arxiv.org/pdf/1903.07603</td></tr>
+<tr><th style='width:9%'>Paper B</th><td>Wendy L. Freedman, Barry F. Madore, Dylan Hatt, Taylor J. Hoyt, In-Sung Jang, Rachael L. Beaton, Christopher R. Burns, Myung Gyoon Lee, Andrew J. Monson, Jillian R. Neeley, Mark M. Phillips, Jeffrey A. Rich, Mark Seibert (2019). <b>The Carnegie-Chicago Hubble Program. VIII. An Independent Determination of the Hubble Constant Based on the Tip of the Red Giant Branch</b>. The Astrophysical Journal 882, 34.<br>Link: https://doi.org/10.3847/1538-4357/ab2f73 · PDF: https://arxiv.org/pdf/1907.05922</td></tr>
+<tr><th>Conflict</th><td>The locally measured Hubble constant is about 74 km/s/Mpc, and its 4.4-sigma discrepancy with the Planck CMB + LambdaCDM value is strong evidence for physics beyond LambdaCDM.</td></tr></table>
+<h3>jadhavar-pair3 · computer science (deep learning / network pruning) · gold type: <i>definition_scope_mismatch</i></h3><table>
+<tr><th style='width:9%'>Paper A</th><td>Jonathan Frankle, Michael Carbin (2019). <b>The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks</b>. ICLR 2019.<br>Link: https://arxiv.org/abs/1803.03635 · PDF: https://arxiv.org/pdf/1803.03635</td></tr>
+<tr><th style='width:9%'>Paper B</th><td>Zhuang Liu, Mingjie Sun, Tinghui Zhou, Gao Huang, Trevor Darrell (2019). <b>Rethinking the Value of Network Pruning</b>. ICLR 2019.<br>Link: https://arxiv.org/abs/1810.05270 · PDF: https://arxiv.org/pdf/1810.05270</td></tr>
+<tr><th>Conflict</th><td>Sparse subnetworks found by pruning (&#x27;winning tickets&#x27;) train well because of their original initialization: re-using the original initial weights lets them match the dense network, while random re-initialization does not.</td></tr></table>
+<h2 class='pb'>Appendix B: Gold-label JSON files</h2><p>One file per pair, in <code>gold/</code>. The field <code>acceptable_alternative_types</code> is an addition to the given schema; it lists a label that is scored as partially correct.</p>
+<h3>gold/jadhavar-pair1.json</h3><pre>{
+  &quot;pair_id&quot;: &quot;jadhavar-pair1&quot;,
+  &quot;domain&quot;: &quot;computer science (recommender systems)&quot;,
+  &quot;paper_a&quot;: {
+    &quot;title&quot;: &quot;Neural Collaborative Filtering&quot;,
+    &quot;authors&quot;: &quot;Xiangnan He, Lizi Liao, Hanwang Zhang, Liqiang Nie, Xia Hu, Tat-Seng Chua&quot;,
+    &quot;year&quot;: 2017,
+    &quot;venue&quot;: &quot;WWW 2017&quot;,
+    &quot;doi_or_url&quot;: &quot;https://arxiv.org/abs/1708.05031&quot;,
+    &quot;pdf&quot;: &quot;https://arxiv.org/pdf/1708.05031&quot;
+  },
+  &quot;paper_b&quot;: {
+    &quot;title&quot;: &quot;Neural Collaborative Filtering vs. Matrix Factorization Revisited&quot;,
+    &quot;authors&quot;: &quot;Steffen Rendle, Walid Krichene, Li Zhang, John Anderson&quot;,
+    &quot;year&quot;: 2020,
+    &quot;venue&quot;: &quot;RecSys 2020&quot;,
+    &quot;doi_or_url&quot;: &quot;https://arxiv.org/abs/2005.09683&quot;,
+    &quot;pdf&quot;: &quot;https://arxiv.org/pdf/2005.09683&quot;
+  },
+  &quot;conflicting_claim&quot;: &quot;Replacing the dot product of matrix factorization with an MLP-learned user-item similarity (NCF / NeuMF) significantly improves top-10 item recommendation on MovieLens-1M and Pinterest.&quot;,
+  &quot;conflict_type&quot;: &quot;replication_failure&quot;,
+  &quot;acceptable_alternative_types&quot;: [
+    &quot;methodological_disagreement&quot;
+  ],
+  &quot;evidence_a&quot;: &quot;Section 4.2 (RQ1), Figure 4: NeuMF beats all baselines (ItemPop, ItemKNN, BPR, eALS) on HR@10 and NDCG@10 on MovieLens and Pinterest (leave-one-out, test item ranked among 100 sampled negatives); Table 2: NeuMF with pre-training is best; Section 4.4 (RQ3), Tables 3-4: stacking more MLP layers improves HR@10/NDCG@10.&quot;,
+  &quot;evidence_b&quot;: &quot;Section 3 &#x27;Revisiting NCF Experiments&#x27; (same datasets, protocol and metrics), Figure 2: a tuned dot-product MF outperforms MLP on all datasets, metrics and embedding sizes d in {16..192}, and beats NeuMF everywhere except one point; Section 3.4, Table 1 (d=192): MF 0.7294/0.4523 vs NeuMF 0.7093/0.4349 HR@10/NDCG@10 on MovieLens and 0.8895/0.5794 vs 0.8777/0.5576 on Pinterest; Section 3.4 notes NCF numbers were picked at the best iteration on the test set; Section 4: an MLP needs large capacity and much data to approximate a dot product.&quot;,
+  &quot;explanation&quot;: &quot;Paper B re-runs Paper A&#x27;s own experiment (same data, leave-one-out protocol and HR@10/NDCG@10) but with a properly tuned dot-product matrix factorization baseline, and the claimed advantage of MLP-learned similarity disappears: plain MF beats both MLP and NeuMF. Paper B attributes NCF&#x27;s gains to an under-tuned baseline and optimistic, test-set-selected reporting, and shows that an MLP struggles to even learn a dot product. NCF&#x27;s central empirical claim therefore does not replicate.&quot;
+}</pre>
+<h3>gold/jadhavar-pair2.json</h3><pre>{
+  &quot;pair_id&quot;: &quot;jadhavar-pair2&quot;,
+  &quot;domain&quot;: &quot;astrophysics / cosmology&quot;,
+  &quot;paper_a&quot;: {
+    &quot;title&quot;: &quot;Large Magellanic Cloud Cepheid Standards Provide a 1% Foundation for the Determination of the Hubble Constant and Stronger Evidence for Physics Beyond LambdaCDM&quot;,
+    &quot;authors&quot;: &quot;Adam G. Riess, Stefano Casertano, Wenlong Yuan, Lucas M. Macri, Dan Scolnic&quot;,
+    &quot;year&quot;: 2019,
+    &quot;venue&quot;: &quot;The Astrophysical Journal 876, 85&quot;,
+    &quot;doi_or_url&quot;: &quot;https://doi.org/10.3847/1538-4357/ab1422&quot;,
+    &quot;pdf&quot;: &quot;https://arxiv.org/pdf/1903.07603&quot;
+  },
+  &quot;paper_b&quot;: {
+    &quot;title&quot;: &quot;The Carnegie-Chicago Hubble Program. VIII. An Independent Determination of the Hubble Constant Based on the Tip of the Red Giant Branch&quot;,
+    &quot;authors&quot;: &quot;Wendy L. Freedman, Barry F. Madore, Dylan Hatt, Taylor J. Hoyt, In-Sung Jang, Rachael L. Beaton, Christopher R. Burns, Myung Gyoon Lee, Andrew J. Monson, Jillian R. Neeley, Mark M. Phillips, Jeffrey A. Rich, Mark Seibert&quot;,
+    &quot;year&quot;: 2019,
+    &quot;venue&quot;: &quot;The Astrophysical Journal 882, 34&quot;,
+    &quot;doi_or_url&quot;: &quot;https://doi.org/10.3847/1538-4357/ab2f73&quot;,
+    &quot;pdf&quot;: &quot;https://arxiv.org/pdf/1907.05922&quot;
+  },
+  &quot;conflicting_claim&quot;: &quot;The locally measured Hubble constant is about 74 km/s/Mpc, and its 4.4-sigma discrepancy with the Planck CMB + LambdaCDM value is strong evidence for physics beyond LambdaCDM.&quot;,
+  &quot;conflict_type&quot;: &quot;methodological_disagreement&quot;,
+  &quot;acceptable_alternative_types&quot;: [
+    &quot;contradictory_results&quot;
+  ],
+  &quot;evidence_a&quot;: &quot;Section IV, Table 5: Cepheid-calibrated SN Ia distance ladder gives H0 = 74.22 +/- 1.82 (LMC DEB anchor only) and 74.03 +/- 1.42 km/s/Mpc (LMC + NGC 4258 masers + Milky Way parallaxes); removing any anchor changes H0 by &lt; 0.7%. Section V.3: local vs Planck difference 6.6 +/- 1.5 km/s/Mpc (4.4 sigma), &#x27;not attributable to an error in any one source or measurement&#x27;, raising the odds of physics beyond LambdaCDM.&quot;,
+  &quot;evidence_b&quot;: &quot;Section VII.1 / VII.4 (Table 5): TRGB calibration of the Carnegie Supernova Project I SN Ia sample gives H0 = 69.8 +/- 0.8 (stat) +/- 1.7 (sys) km/s/Mpc, 1.2 sigma from Planck 2018 and 1.7 sigma from SH0ES. Section IV and Table 3: TRGB and Cepheid distances to the same SN Ia hosts are offset (weighted mean TRGB - Cepheid = +0.059 mag). Sections VII.6 and IX: the value &#x27;favors neither method&#x27; and &#x27;there is more work to be done to reduce systematic errors in the local distance scale before additional physics beyond the standard model is unequivocally called for.&#x27;&quot;,
+  &quot;explanation&quot;: &quot;Both papers measure H0 with a Type Ia supernova distance ladder anchored to the same LMC eclipsing-binary distance, but calibrate the supernovae with different primary distance indicators: Cepheid variables (Paper A) versus the Tip of the Red Giant Branch in galaxy halos (Paper B), and use different supernova samples. The TRGB ladder gives a value about 6% lower that is statistically compatible with Planck, so Paper B argues that systematics of the Cepheid ladder (crowding, reddening, metallicity) must be reduced before new physics is claimed, whereas Paper A argues its result is robust and points beyond LambdaCDM. The disagreement is therefore driven by the measurement method, not by a different research question.&quot;
+}</pre>
+<h3>gold/jadhavar-pair3.json</h3><pre>{
+  &quot;pair_id&quot;: &quot;jadhavar-pair3&quot;,
+  &quot;domain&quot;: &quot;computer science (deep learning / network pruning)&quot;,
+  &quot;paper_a&quot;: {
+    &quot;title&quot;: &quot;The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks&quot;,
+    &quot;authors&quot;: &quot;Jonathan Frankle, Michael Carbin&quot;,
+    &quot;year&quot;: 2019,
+    &quot;venue&quot;: &quot;ICLR 2019&quot;,
+    &quot;doi_or_url&quot;: &quot;https://arxiv.org/abs/1803.03635&quot;,
+    &quot;pdf&quot;: &quot;https://arxiv.org/pdf/1803.03635&quot;
+  },
+  &quot;paper_b&quot;: {
+    &quot;title&quot;: &quot;Rethinking the Value of Network Pruning&quot;,
+    &quot;authors&quot;: &quot;Zhuang Liu, Mingjie Sun, Tinghui Zhou, Gao Huang, Trevor Darrell&quot;,
+    &quot;year&quot;: 2019,
+    &quot;venue&quot;: &quot;ICLR 2019&quot;,
+    &quot;doi_or_url&quot;: &quot;https://arxiv.org/abs/1810.05270&quot;,
+    &quot;pdf&quot;: &quot;https://arxiv.org/pdf/1810.05270&quot;
+  },
+  &quot;conflicting_claim&quot;: &quot;Sparse subnetworks found by pruning (&#x27;winning tickets&#x27;) train well because of their original initialization: re-using the original initial weights lets them match the dense network, while random re-initialization does not.&quot;,
+  &quot;conflict_type&quot;: &quot;definition_scope_mismatch&quot;,
+  &quot;acceptable_alternative_types&quot;: [
+    &quot;methodological_disagreement&quot;
+  ],
+  &quot;evidence_a&quot;: &quot;Sections 2-3 (Figures 4-5): for LeNet-300-100 on MNIST and Conv-2/4/6 on CIFAR-10, iteratively pruned winning tickets at 10-20% of the weights learn faster and match or beat the dense network, while randomly reinitialized subnetworks degrade. Section 4 (Figures 7-8): for VGG-19 and ResNet-18 at learning rate 0.1, &#x27;iterative pruning does not find winning tickets&#x27; unless learning-rate warmup is used; at 0.01 it does. Section 6: only MNIST/CIFAR-10 were studied, not ImageNet.&quot;,
+  &quot;evidence_b&quot;: &quot;Section 6 &#x27;Experiments on the Lottery Ticket Hypothesis&#x27; (Figure 7, Tables 8-9): for unstructured pruning on CIFAR-10, the original initialization only helps over random initialization with the small initial learning rate 0.01, not with the standard 0.1; for structured pruning (Li et al., 2017) it is on par with random initialization at both learning rates. The section lists the differing settings: structured vs unstructured pruning, large modern networks vs small (&lt;6 layer) networks, momentum SGD with lr 0.1 vs mostly Adam with low learning rates, and ImageNet vs only MNIST/CIFAR.&quot;,
+  &quot;explanation&quot;: &quot;The papers seem to contradict each other on whether the inherited initialization of a pruned network matters, but they test the claim under different conditions. Paper A&#x27;s evidence comes mostly from small networks on MNIST/CIFAR-10 with low learning rates and unstructured pruning, whereas Paper B uses large modern networks, structured pruning and the standard SGD learning rate of 0.1 (also on ImageNet), where the &#x27;winning ticket&#x27; advantage disappears. Paper A itself reports that for VGG-19/ResNet-18 at learning rate 0.1 without warmup no winning tickets are found, so once the learning rate and scale are matched the results largely agree; the real disagreement is about how general the &#x27;importance of initialization&#x27; claim is.&quot;
+}</pre>
+<h2 class='pb'>Appendix C: Prompts used</h2><p>The placeholders <code>&lt;&lt;A_TITLE&gt;&gt;</code>, <code>&lt;&lt;A_YEAR&gt;&gt;</code>, <code>&lt;&lt;A_TEXT&gt;&gt;</code> (and the same for B) are filled with each paper's title, year and verbatim abstract (<code>data/inputs/</code>). The same input text is used for every strategy.</p>
+<h3>System prompt (shared) (prompts/system.txt)</h3><pre>You are a careful scientific reviewer. You compare research papers and describe precisely where and why they disagree. You answer with a single valid JSON object and nothing else.
+</pre>
+<h3>S1: Zero-shot (prompts/s1_zero_shot.txt)</h3><pre>Below is text from two scientific papers, Paper A and Paper B, that address a related research question. Identify the main scientific conflict between them.
+
+Return ONLY a JSON object with exactly these keys:
+- &quot;conflicting_claim&quot;: the main claim on which the papers disagree (one sentence)
+- &quot;conflict_type&quot;: one of &quot;contradictory_results&quot;, &quot;methodological_disagreement&quot;, &quot;replication_failure&quot;, &quot;definition_scope_mismatch&quot;, &quot;effect_size_disagreement&quot;, &quot;outdated_information&quot;
+- &quot;explanation&quot;: two to four sentences explaining the disagreement
+
+=== PAPER A ===
+Title: &lt;&lt;A_TITLE&gt;&gt;
+Year: &lt;&lt;A_YEAR&gt;&gt;
+Text:
+&lt;&lt;A_TEXT&gt;&gt;
+
+=== PAPER B ===
+Title: &lt;&lt;B_TITLE&gt;&gt;
+Year: &lt;&lt;B_YEAR&gt;&gt;
+Text:
+&lt;&lt;B_TEXT&gt;&gt;
+</pre>
+<h3>S2: Few-shot with definitions (prompts/s2_few_shot.txt)</h3><pre>Your task is to identify the main scientific conflict between two papers, Paper A and Paper B, and classify it.
+
+Conflict types (use exactly one label):
+- &quot;contradictory_results&quot;: the studies report opposing findings for the same question.
+- &quot;methodological_disagreement&quot;: differences in methods, data, or experimental setups lead to different conclusions.
+- &quot;replication_failure&quot;: a later study cannot reproduce a result reported by an earlier study.
+- &quot;definition_scope_mismatch&quot;: the apparent conflict comes from different definitions, populations, or conditions.
+- &quot;effect_size_disagreement&quot;: both studies find an effect in the same direction but estimate very different magnitudes.
+- &quot;outdated_information&quot;: a claim from an earlier paper is challenged by more recent evidence.
+
+Output format: a JSON object with exactly the keys &quot;conflicting_claim&quot; (one sentence), &quot;conflict_type&quot; (one label from the list) and &quot;explanation&quot; (two to four sentences).
+
+### Worked example 1
+Paper A (2015): &quot;In a randomized trial of 120 adults with hypertension, drug D lowered systolic blood pressure by 14 mmHg compared with placebo after 12 weeks.&quot;
+Paper B (2019): &quot;In a multi-centre randomized trial of 4,800 adults with hypertension, drug D lowered systolic blood pressure by 3 mmHg compared with placebo after 12 weeks (95% CI 2-4).&quot;
+Answer:
+{&quot;conflicting_claim&quot;: &quot;Drug D produces a large (about 14 mmHg) reduction in systolic blood pressure in hypertensive adults.&quot;, &quot;conflict_type&quot;: &quot;effect_size_disagreement&quot;, &quot;explanation&quot;: &quot;Both trials find that drug D lowers blood pressure, so they agree on the direction of the effect. However, the small early trial estimates a reduction almost five times larger than the large multi-centre trial. The small sample of Paper A makes its estimate imprecise and likely inflated, so the papers disagree on the magnitude, not on the existence, of the effect.&quot;}
+
+### Worked example 2
+Paper A (2016): &quot;Across three experiments (N = 310), participants who wrote about a stressful event before an exam scored higher than controls who wrote about a neutral topic.&quot;
+Paper B (2018): &quot;Using the same exam paradigm (N = 290), participants who wrote about a stressful event scored lower than controls; expressive writing increased reported anxiety.&quot;
+Answer:
+{&quot;conflicting_claim&quot;: &quot;Writing about a stressful event before an exam improves exam performance.&quot;, &quot;conflict_type&quot;: &quot;contradictory_results&quot;, &quot;explanation&quot;: &quot;Both studies test the effect of pre-exam expressive writing on exam scores with a comparable paradigm and sample size. Paper A finds improved scores, whereas Paper B finds lower scores and higher anxiety. The findings point in opposite directions for the same question.&quot;}
+
+### Now the real task
+=== PAPER A ===
+Title: &lt;&lt;A_TITLE&gt;&gt;
+Year: &lt;&lt;A_YEAR&gt;&gt;
+Text:
+&lt;&lt;A_TEXT&gt;&gt;
+
+=== PAPER B ===
+Title: &lt;&lt;B_TITLE&gt;&gt;
+Year: &lt;&lt;B_YEAR&gt;&gt;
+Text:
+&lt;&lt;B_TEXT&gt;&gt;
+
+Answer:
+</pre>
+<h3>S3: Structured evidence comparison (prompts/s3_structured_evidence.txt)</h3><pre>Your task is to identify the main scientific conflict between two papers, Paper A and Paper B. Work through the comparison step by step before you decide, and put your working into the JSON.
+
+Step 1 - For EACH paper, extract: the research question, the main claim, the evidence offered (numbers, experiments), and the conditions under which the evidence was obtained (data, population, model size, hyperparameters, instruments, definitions).
+Step 2 - Compare the papers:
+  (a) Do they address the same question?
+  (b) Do they claim opposite things, or the same direction with a different magnitude?
+  (c) Does Paper B explicitly re-run or re-test Paper A&#x27;s experiment or setting?
+  (d) Do they use different methods / data / instruments to answer the same question?
+  (e) Would both claims be true at once if we restricted each to its own conditions?
+Step 3 - Choose the conflict type using this decision guide (take the FIRST rule that applies):
+  1. Paper B explicitly re-runs Paper A&#x27;s experiment or setting and fails to reproduce its result -&gt; &quot;replication_failure&quot;
+  2. Both claims can hold at the same time once the different conditions, definitions or populations are taken into account -&gt; &quot;definition_scope_mismatch&quot;
+  3. The papers answer the same question with different methods, data or instruments and reach different conclusions -&gt; &quot;methodological_disagreement&quot;
+  4. Both find an effect in the same direction but with very different magnitudes -&gt; &quot;effect_size_disagreement&quot;
+  5. An earlier claim is superseded by clearly newer and better evidence -&gt; &quot;outdated_information&quot;
+  6. Otherwise, opposing findings for the same question -&gt; &quot;contradictory_results&quot;
+
+Return ONLY a JSON object with exactly these keys:
+{
+  &quot;analysis&quot;: {
+    &quot;paper_a&quot;: {&quot;question&quot;: &quot;...&quot;, &quot;claim&quot;: &quot;...&quot;, &quot;evidence&quot;: &quot;...&quot;, &quot;conditions&quot;: &quot;...&quot;},
+    &quot;paper_b&quot;: {&quot;question&quot;: &quot;...&quot;, &quot;claim&quot;: &quot;...&quot;, &quot;evidence&quot;: &quot;...&quot;, &quot;conditions&quot;: &quot;...&quot;},
+    &quot;comparison&quot;: {&quot;same_question&quot;: &quot;...&quot;, &quot;direction&quot;: &quot;...&quot;, &quot;b_retests_a&quot;: &quot;...&quot;, &quot;different_methods&quot;: &quot;...&quot;, &quot;compatible_under_own_conditions&quot;: &quot;...&quot;}
+  },
+  &quot;conflicting_claim&quot;: &quot;one sentence&quot;,
+  &quot;conflict_type&quot;: &quot;one label from the decision guide&quot;,
+  &quot;explanation&quot;: &quot;two to four sentences&quot;
+}
+
+=== PAPER A ===
+Title: &lt;&lt;A_TITLE&gt;&gt;
+Year: &lt;&lt;A_YEAR&gt;&gt;
+Text:
+&lt;&lt;A_TEXT&gt;&gt;
+
+=== PAPER B ===
+Title: &lt;&lt;B_TITLE&gt;&gt;
+Year: &lt;&lt;B_YEAR&gt;&gt;
+Text:
+&lt;&lt;B_TEXT&gt;&gt;
+</pre>
+<h2 class='pb'>Appendix D: Full results</h2><p>Generated by <code>evaluate.py</code>. ✓ = gold type, ~ = acceptable alternative (0.5), ✗ = wrong. Claim match and explanation score (1-5) are manual (<code>evaluation/manual_scores.csv</code>).</p>
+<h3>Model: claude-haiku-5-5</h3><table><tr><th>Pair</th><th>Strategy</th><th>Gold type</th><th>Predicted type</th><th>Type</th><th>Claim</th><th>Expl. (1-5)</th><th>JSON format</th></tr><tr><td>jadhavar-pair1</td><td>S1 zero-shot</td><td>replication_failure</td><td>contradictory_results</td><td>✗</td><td>yes</td><td>4</td><td>ok</td></tr><tr><td>jadhavar-pair1</td><td>S2 few-shot</td><td>replication_failure</td><td>replication_failure</td><td>✓</td><td>yes</td><td>4</td><td>ok</td></tr><tr><td>jadhavar-pair1</td><td>S3 structured</td><td>replication_failure</td><td>replication_failure</td><td>✓</td><td>yes</td><td>4</td><td>error: final keys nested inside &#x27;analysis&#x27;</td></tr><tr><td>jadhavar-pair2</td><td>S1 zero-shot</td><td>methodological_disagreement</td><td>contradictory_results</td><td>~</td><td>yes</td><td>4</td><td>ok</td></tr><tr><td>jadhavar-pair2</td><td>S2 few-shot</td><td>methodological_disagreement</td><td>methodological_disagreement</td><td>✓</td><td>yes</td><td>5</td><td>ok</td></tr><tr><td>jadhavar-pair2</td><td>S3 structured</td><td>methodological_disagreement</td><td>methodological_disagreement</td><td>✓</td><td>yes</td><td>4</td><td>ok</td></tr><tr><td>jadhavar-pair3</td><td>S1 zero-shot</td><td>definition_scope_mismatch</td><td>contradictory_results</td><td>✗</td><td>yes</td><td>3</td><td>ok</td></tr><tr><td>jadhavar-pair3</td><td>S2 few-shot</td><td>definition_scope_mismatch</td><td>contradictory_results</td><td>✗</td><td>partial</td><td>3</td><td>ok</td></tr><tr><td>jadhavar-pair3</td><td>S3 structured</td><td>definition_scope_mismatch</td><td>replication_failure</td><td>✗</td><td>yes</td><td>2</td><td>ok</td></tr></table><table><tr><th>Strategy</th><th>Type accuracy (partial = 0.5)</th><th>Claim match</th><th>Mean explanation</th></tr><tr><td>S1 zero-shot</td><td>0.5/3</td><td>3.0/3</td><td>3.67</td></tr><tr><td>S2 few-shot</td><td>2.0/3</td><td>2.5/3</td><td>4.00</td></tr><tr><td>S3 structured</td><td>2.0/3</td><td>3.0/3</td><td>3.33</td></tr></table>
+<h3>Model: claude-sonnet-5-5</h3><table><tr><th>Pair</th><th>Strategy</th><th>Gold type</th><th>Predicted type</th><th>Type</th><th>Claim</th><th>Expl. (1-5)</th><th>JSON format</th></tr><tr><td>jadhavar-pair1</td><td>S1 zero-shot</td><td>replication_failure</td><td>replication_failure</td><td>✓</td><td>yes</td><td>5</td><td>ok</td></tr><tr><td>jadhavar-pair1</td><td>S2 few-shot</td><td>replication_failure</td><td>replication_failure</td><td>✓</td><td>yes</td><td>5</td><td>ok</td></tr><tr><td>jadhavar-pair1</td><td>S3 structured</td><td>replication_failure</td><td>replication_failure</td><td>✓</td><td>yes</td><td>4</td><td>ok</td></tr><tr><td>jadhavar-pair2</td><td>S1 zero-shot</td><td>methodological_disagreement</td><td>contradictory_results</td><td>~</td><td>yes</td><td>5</td><td>ok</td></tr><tr><td>jadhavar-pair2</td><td>S2 few-shot</td><td>methodological_disagreement</td><td>methodological_disagreement</td><td>✓</td><td>yes</td><td>4</td><td>ok</td></tr><tr><td>jadhavar-pair2</td><td>S3 structured</td><td>methodological_disagreement</td><td>methodological_disagreement</td><td>✓</td><td>yes</td><td>5</td><td>ok</td></tr><tr><td>jadhavar-pair3</td><td>S1 zero-shot</td><td>definition_scope_mismatch</td><td>contradictory_results</td><td>✗</td><td>yes</td><td>4</td><td>ok</td></tr><tr><td>jadhavar-pair3</td><td>S2 few-shot</td><td>definition_scope_mismatch</td><td>contradictory_results</td><td>✗</td><td>yes</td><td>3</td><td>ok</td></tr><tr><td>jadhavar-pair3</td><td>S3 structured</td><td>definition_scope_mismatch</td><td>definition_scope_mismatch</td><td>✓</td><td>yes</td><td>5</td><td>error: final keys nested inside &#x27;analysis&#x27;; unbalanced braces repaired</td></tr></table><table><tr><th>Strategy</th><th>Type accuracy (partial = 0.5)</th><th>Claim match</th><th>Mean explanation</th></tr><tr><td>S1 zero-shot</td><td>1.5/3</td><td>3.0/3</td><td>4.67</td></tr><tr><td>S2 few-shot</td><td>2.0/3</td><td>3.0/3</td><td>4.00</td></tr><tr><td>S3 structured</td><td>3.0/3</td><td>3.0/3</td><td>4.67</td></tr></table>
+<h3>Manual scoring notes</h3><table><tr><th>Model</th><th>Pair</th><th>Strategy</th><th>Notes</th></tr>
+<tr><td>haiku-5-5</td><td>jadhavar-pair1</td><td>s1_zero_shot</td><td>Correct claim and mentions baseline tuning; but labels it contradictory_results although B explicitly re-runs A&#x27;s experiments.</td></tr>
+<tr><td>haiku-5-5</td><td>jadhavar-pair1</td><td>s2_few_shot</td><td>Correct type and reasoning (fair tuning); no datasets/metrics named.</td></tr>
+<tr><td>haiku-5-5</td><td>jadhavar-pair1</td><td>s3_structured_evidence</td><td>Correct type; final keys were nested inside &#x27;analysis&#x27; (JSON format error) and had to be recovered.</td></tr>
+<tr><td>haiku-5-5</td><td>jadhavar-pair2</td><td>s1_zero_shot</td><td>Good explanation (shared LMC anchor; Cepheid vs TRGB systematics) but label contradictory_results (acceptable alternative only).</td></tr>
+<tr><td>haiku-5-5</td><td>jadhavar-pair2</td><td>s2_few_shot</td><td>Names both distance indicators and the ~4 km/s/Mpc gap; ties the gap to the significance of the tension.</td></tr>
+<tr><td>haiku-5-5</td><td>jadhavar-pair2</td><td>s3_structured_evidence</td><td>Correct; explicitly rules out replication_failure. Less detail on why TRGB differs.</td></tr>
+<tr><td>haiku-5-5</td><td>jadhavar-pair3</td><td>s1_zero_shot</td><td>Mentions learning-rate control but treats it as a direct contradiction; misses small-vs-large network and unstructured-vs-structured scope.</td></tr>
+<tr><td>haiku-5-5</td><td>jadhavar-pair3</td><td>s2_few_shot</td><td>Claim conflates fine-tuning inherited weights (B&#x27;s structured-pruning result) with rewinding to the original initialization (A&#x27;s lottery ticket); type wrong.</td></tr>
+<tr><td>haiku-5-5</td><td>jadhavar-pair3</td><td>s3_structured_evidence</td><td>Rule 1 of the decision guide fired: says B &#x27;explicitly re-runs&#x27; A and fails to reproduce it, and that the claims are &#x27;directly contradicted in the same setting&#x27; - the opposite of the gold label (compatible once learning rate/scale are matched).</td></tr>
+<tr><td>sonnet-5-5</td><td>jadhavar-pair1</td><td>s1_zero_shot</td><td>Matches gold: same experiments re-run with tuned dot product; MLP struggles to learn a dot product.</td></tr>
+<tr><td>sonnet-5-5</td><td>jadhavar-pair1</td><td>s2_few_shot</td><td>Matches gold.</td></tr>
+<tr><td>sonnet-5-5</td><td>jadhavar-pair1</td><td>s3_structured_evidence</td><td>Correct; part of the explanation just restates the decision rule.</td></tr>
+<tr><td>sonnet-5-5</td><td>jadhavar-pair2</td><td>s1_zero_shot</td><td>Very good content (reddening/crowding/metallicity; host samples) but label contradictory_results (acceptable alternative only).</td></tr>
+<tr><td>sonnet-5-5</td><td>jadhavar-pair2</td><td>s2_few_shot</td><td>Correct; calls Cepheids/TRGB a &#x27;secondary&#x27; distance indicator (they are the calibrating first rungs).</td></tr>
+<tr><td>sonnet-5-5</td><td>jadhavar-pair2</td><td>s3_structured_evidence</td><td>Matches gold incl. different SN samples (SH0ES vs CSP).</td></tr>
+<tr><td>sonnet-5-5</td><td>jadhavar-pair3</td><td>s1_zero_shot</td><td>Lists the right setup differences (unstructured/small/low LR vs structured/large/tuned LR) but still calls it a direct contradiction.</td></tr>
+<tr><td>sonnet-5-5</td><td>jadhavar-pair3</td><td>s2_few_shot</td><td>Mentions LR and structured vs unstructured only as &#x27;may partly explain&#x27;; type wrong.</td></tr>
+<tr><td>sonnet-5-5</td><td>jadhavar-pair3</td><td>s3_structured_evidence</td><td>Matches gold: &#x27;both claims can hold within their own conditions&#x27;; notes B&#x27;s LT experiment is not a faithful reproduction. JSON format error (keys nested, closing brace missing) recovered by parser.</td></tr>
+</table>
+<h2>Appendix E: Repository and how to reproduce</h2>
+<p><b>Repository:</b> https://github.com/swapniljadhavar7/genai-scientific-conflicts (branch <code>main</code>). Python 3.9+, standard library only.</p>
+<pre>python run.py --provider claude-cli --model claude-haiku-5-5 --force   # how the submitted outputs were produced
+python run.py --provider anthropic  --model claude-haiku-5-5           # needs ANTHROPIC_API_KEY
+python run.py --provider openai     --model gpt-4o-mini                # any OpenAI-compatible API
+python evaluate.py --model claude-haiku-5-5                            # builds evaluation/results_*.md</pre>
+<p>Each run writes <code>outputs/&lt;model&gt;/&lt;pair&gt;__&lt;strategy&gt;.json</code> with the full prompt, its SHA-256 hash, the raw response, the parsed JSON and the final prediction (<code>conflicting_claim</code>, <code>conflict_type</code>, <code>explanation</code>). <code>--reparse</code> re-parses saved responses without calling the model. The Claude Code CLI does not expose temperature, so re-runs can differ slightly; the exact responses used in the report are stored in <code>outputs/</code>.</p>
+</body></html>
